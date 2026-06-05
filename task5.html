@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Automatic Counter</title>
+</head>
+<body style="background-color:lightblue;">
+    <center>
+        <h1 style="color:darkblue;">
+            ⏰ Automatic Counter
+        </h1>
+        <h3 style="color:purple;">
+            Number increases every second
+        </h3>
+        <div style="
+            background-color:white;
+            width:250px;
+            padding:20px;
+            border-radius:15px;
+            border:3px solid darkblue;
+        ">
+        <h1 id="count" style="color:red; font-size:50px;">0</h1>
+        </div>
+        <br>
+        <button onclick="startCounter()" style="background-color: rgb(222, 150, 150); padding:10px;">START</button>
+        <button onclick="stopCounter()" style="background-color: rgb(222, 150, 150); padding:10px;">STOP</button>
+        <p style="font-size:18px;">
+            Watch the counter increase automatically!
+        </p>
+    </center>
+
+    <script>
+        var count = 0;
+        var timer;
+        function startCounter() {
+            timer = setInterval(function () {
+                count++;
+                document.getElementById("count").innerHTML = count;
+            }, 1000);
+        }
+        function stopCounter() {
+            clearInterval(timer);
+        }
+    </script>
+</body>
+</html>

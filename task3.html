@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color:pink;">
+    <div>
+        <center>
+            <h1 id="name">SREYA</h1>
+            <button onclick="changeText()">
+                Click to change
+            </button>
+        </center>
+    </div>
+    <br>
+    <br>
+    <div>
+        <center>
+        <img id="myImage"
+             src="img3.jpg"
+             width="300"
+             height="300"> 
+        <br><br>
+        <button onclick="changeImage()">
+            Change Image
+        </button>
+    </center>   
+    <script>
+        function changeText() {
+            document.getElementById("name").textContent = "AISHU";
+        }
+        function changeImage() {
+            var image = document.getElementById("myImage");
+            if (image.src.includes("img3.jpg")) {
+                image.src = "img2.jpg";
+            }
+            else {
+                image.src = "img3.jpg";
+            }
+        }
+    </script>
+</body>
+</html>

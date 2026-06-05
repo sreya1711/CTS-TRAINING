@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🎮 Guess The Number</title>
+    <style>
+        body{
+            margin:0;
+            height:100vh;
+            background:linear-gradient(135deg,#a8edea,#fed6e3);
+            font-family:Arial,sans-serif;
+            text-align:center;
+            overflow:hidden;
+        }
+        .icons{
+            font-size:50px;
+            margin-top:30px;
+        }
+        h1{
+            color:#333;
+            font-size:50px;
+            margin-top:20px;
+        }
+        p{
+            font-size:22px;
+            color:#444;
+        }
+        input{
+            width:220px;
+            padding:15px;
+            font-size:20px;
+            border-radius:30px;
+            border:2px solid #555;
+            text-align:center;
+        }
+        button{
+            padding:15px 30px;
+            font-size:20px;
+            border:none;
+            border-radius:30px;
+            background:#ff6b6b;
+            color:white;
+            cursor:pointer;
+            margin-left:10px;
+        }
+        button:hover{
+            transform:scale(1.05);
+        }
+        #result{
+            margin-top:30px;
+            font-size:30px;
+            font-weight:bold;
+        }
+        .score{
+            margin-top:20px;
+            font-size:25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="icons">
+        🎮 🎯 🕹️  🎲 👾
+    </div>
+
+    <h1>Guess The Number</h1>
+    <p>Choose a number between 1 and 10</p>
+    <input type="number" id="guess" placeholder="Enter Number">
+    <button onclick="checkGuess()">🚀 Play</button>
+    <div id="result"></div>
+    <div class="score">
+        🏆 Score: <span id="score">0</span>
+    </div>
+    <script>
+        var score = 0;
+        function checkGuess(){
+
+            var userGuess =
+            Number(document.getElementById("guess").value);
+
+            var randomNumber =
+            Math.floor(Math.random()*10)+1;
+
+            if(userGuess == randomNumber){
+
+                score++;
+
+                document.getElementById("result").innerHTML =
+                "🎉 Correct!";
+                document.getElementById("result").style.color =
+                "green";
+            }
+            else{
+
+                document.getElementById("result").innerHTML =
+                "❌ Wrong! Number was " + randomNumber;
+                document.getElementById("result").style.color =
+                "red";
+            }
+
+            document.getElementById("score").innerHTML = score;
+        }
+    </script>
+
+</body>
+</html>

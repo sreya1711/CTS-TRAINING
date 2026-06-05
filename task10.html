@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input{
+            padding: 10px;
+            width: 250px;
+        }
+        button{
+            padding: 10px 15px;
+        }
+        #taskList{
+        padding-left: 25px;
+        text-align: left;
+        display: inline-block;
+    }
+    #taskList li{
+        margin: 5px 0;
+    }
+        li{
+            margin: 10px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body style="background-color: rgb(237, 195, 132);">
+    
+        <h1>TASK ADDING</h1>
+        <input type="text" id="task" placeholder="Enter a task">
+<button onclick="addTask()">Add</button>
+<br><br><br>
+<ol id="taskList"></ol>
+
+<script>
+    function addTask() {
+
+        var task = document.getElementById("task").value;
+
+        if(task != "") {
+
+            var li = document.createElement("li");
+            li.innerHTML = task;
+
+            document.getElementById("taskList")
+                    .appendChild(li);
+
+            document.getElementById("task").value = "";
+        }
+    }
+</script>
+</body>
+</html>
+
+
+<!---
+<body>
+    <input type="text" id="task" >
+    <button onclick="add()">Add Tak</button>
+    <ul li="list"></ul>
+    <script>
+        function add(){
+        let task=document.getElementById("task").value;
+        let li=document.createElement("li");
+        li.innerText=task;
+        document.getElementById}-->
